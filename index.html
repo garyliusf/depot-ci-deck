@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Depot CI — sales slides</title>
+<meta name="claude:search" content="A three-slide sales deck for Depot CI, shown as 1920 by 1080 slides on a near-black ground. A title slide with a presenter card in violet scan lines, five value props with scan-line icons, and the Depot product lifecycle from write to publish. Scroll through the slides like a pitch deck.">
+<style>
+@font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Favorit Mono";src:url(fonts/ABCFavoritMono-Book.woff2) format("woff2");font-weight:400}
+
+/* tokens from Website/v2.html */
+:root{
+  --bg:#080808; --panel:#111111; --line:#1e1f1f; --line2:#2a2b2c;
+  --ink:#eaecf0; --body:#acaeb1; --dd:#8f8f98; --grey:#6b6b73;
+  --violet:#a033ff; --blue:#00aaff; --btn:#6e3ff2;
+  --sans:"Neue Montreal",Inter,system-ui,sans-serif;
+  --mono:"Favorit Mono","JetBrains Mono",ui-monospace,monospace;
+  --grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27g%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%271.1%27%20numOctaves%3D%271%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.93%200%200%200%200%200.9%200%200%200%200%201%200%200%200%203.2%20-1.45%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E");
+  --streak:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%3E%3Cfilter%20id%3D%27s%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.012%200.7%27%20numOctaves%3D%272%27%20seed%3D%273%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.16%200%200%200%200%200.1%200%200%200%200%200.62%200%200%200%203.4%20-1.3%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E");
+}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{break-after:page}
+
+/* 1920×1080 frame shared by every layout */
+.slide{position:relative;width:1920px;height:1080px;background:var(--bg);overflow:hidden;padding:88px 128px 0}
+.mono{font-family:var(--mono);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.grey{color:var(--grey)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:36px}
+.foot{position:absolute;left:128px;right:128px;bottom:72px;display:flex;justify-content:space-between;align-items:baseline}
+
+/* ---- title + closing ---- */
+.cover h1{position:absolute;left:128px;white-space:nowrap;bottom:220px;font-weight:500;font-size:112px;line-height:.94;letter-spacing:-.035em}
+.cover h1 .grey{display:block}
+/* title eyebrow: the scan-line edge from the landing page cards (v2.html .open::before), scaled up for a slide:
+   four violet lines, strongest top left, fading down and to the right, with the same flickering static */
+.cover .accent{position:absolute;left:128px;bottom:484px;width:560px;height:36px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 92%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 22%,transparent 78%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 16%,transparent 62%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 10%,transparent 46%);
+  mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 92%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 22%,transparent 78%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 16%,transparent 62%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 10%,transparent 46%);
+  -webkit-mask-size:100% 4px,100% 2px,100% 2px,100% 2px;mask-size:100% 4px,100% 2px,100% 2px,100% 2px;
+  -webkit-mask-position:0 0,0 12px,0 22px,0 32px;mask-position:0 0,0 12px,0 22px,0 32px;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@keyframes vstatic{0%{background-position:0 0,0 0}20%{background-position:-47px 23px,61px -14px}40%{background-position:31px -58px,-92px 37px}60%{background-position:-73px 11px,18px 83px}80%{background-position:56px 69px,-41px -66px}}
+@media print{.cover .accent{animation:none}}
+.close .next{position:absolute;left:128px;right:128px;bottom:72px;display:flex;justify-content:space-between;align-items:baseline;padding-top:28px;border-top:1px solid var(--line)}
+.close .next .go{font-size:30px}
+.close .next .go b{font-weight:500;color:var(--violet)}
+
+/* ---- content ---- */
+.content h2{font-weight:500;font-size:72px;line-height:.98;letter-spacing:-.03em;margin-top:72px}
+.content h2 .grey{display:block}
+code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap}
+.soon{color:var(--grey)}
+
+.cols{display:grid;grid-template-columns:repeat(5,1fr);column-gap:40px;margin-top:88px}
+.col{border-top:1px solid var(--line2);padding-top:28px}
+.col h3{font-weight:500;font-size:30px;line-height:1.12;letter-spacing:-.015em;min-height:68px}
+.col p{font-size:23px;line-height:1.4;color:var(--body);margin-top:20px}
+
+/* docs-home layout: two columns, four rows, hairline under each card */
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:40px}
+.prod{padding:26px 0 24px;border-bottom:1px solid var(--line2);position:relative}
+.prod h3{font-weight:500;font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.prod p{font-size:22px;line-height:1.4;color:var(--dd);margin-top:10px;max-width:700px}
+.prod.on h3{color:var(--ink)}
+.prod.on p{color:var(--body)}
+.prod.on::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--violet)}
+
+/* why-move slide: five columns, each with a scan-line object */
+.why h2{margin-top:56px}
+.why .cols{margin-top:52px}
+.why .col{padding-top:0;border-top:none}
+.why .col canvas{display:block;width:100%;height:210px;margin:6px 0 10px}
+.why .col h3{min-height:68px}
+.why .col p{font-size:21px;line-height:1.38;margin-top:14px}
+.why .top img{height:26px}
+.why .foot{bottom:64px}
+
+/* presenter card on the title slide: violet scan-line portrait (after the team cards), label, name */
+.cover .rep{position:absolute;right:128px;bottom:220px;width:320px}
+.cover .rep img{display:block;width:320px;height:320px;border-radius:4px}
+.cover .rep .role{display:flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--mono);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--dd)}
+.cover .rep .role i{width:7px;height:7px;background:var(--blue);display:block}
+.cover .rep .name{font-weight:500;font-size:40px;letter-spacing:-.02em;margin-top:8px}
+.cover .top{align-items:flex-end}
+.cover .for{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.cover .for .mono{font-size:14px;color:var(--grey)}
+.cover .for b{font-weight:500;font-size:30px;letter-spacing:-.02em;color:var(--ink)}
+
+/* value props: icon, heading, one lead proof in full white, then quieter supporting detail.
+   Subgrid rows keep every heading, lead and divider on the same line across the five columns. */
+.why h2{margin-top:44px}
+.why .cols{margin-top:24px;column-gap:44px;grid-template-rows:auto auto auto 1fr}
+.why .col{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.why .col canvas{height:200px;margin:0 0 14px}
+.why .col h3{text-wrap:balance;font-size:35px;line-height:1.06;letter-spacing:-.025em;min-height:0}
+.why .col .lead-wrap{margin-top:18px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
+.why .col p{font-size:18px;line-height:1.42;color:var(--dd);margin-top:12px}
+.why .col p.lead{font-size:22px;line-height:1.36;color:var(--ink);margin:0}
+.why .col .more{padding-top:8px}
+.why .col p.lead code{color:var(--ink)}
+.why .col h3{padding-bottom:22px;border-bottom:1px solid var(--line2)}
+.why .col .lead-wrap{margin-top:22px}
+.why .cmd{display:inline-flex;gap:10px;margin-top:16px;padding:9px 14px;font-family:var(--mono);font-size:17px;color:var(--ink);background:#121214;border:1px solid var(--line2);border-radius:4px}
+.why .cmd i{font-style:normal;color:var(--violet)}
+/* supporting points: the small brand-blue square bullet */
+.why .col .more p{position:relative;padding-left:20px}
+.why .col .more p::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--blue)}
+.why .soon{white-space:nowrap}
+
+/* lifecycle slide: the landing page Products menu (v2.html .loop), scaled up for 1920×1080 */
+.life h2{margin-top:44px}
+.life .loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:48px;padding-bottom:48px}
+.life .loop::before{content:"";position:absolute;inset:0;border:1px dashed #2c2c31;border-top:0;border-radius:0 0 18px 18px}
+.life .loop .rail{position:absolute;left:0;right:0;top:0;height:2px;background:#2c2c31}
+.life .loop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.life .loop .back{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:0 16px;background:var(--bg);font-size:14px;color:var(--grey);white-space:nowrap}
+.life .stg{position:relative;padding:44px 30px 0}
+.life .stg+.stg{border-left:1px solid #1e1e22}
+.life .stg>i{position:absolute;left:26px;top:-7px;width:14px;height:14px;background:var(--bg);border:1px solid var(--grey)}
+.life .stg.lit>i{border-color:var(--blue)}
+.life .stg.lit>i::after{content:"";position:absolute;inset:2px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.life .sh{font-size:15px;color:var(--grey);margin-bottom:14px}
+.life .stg.lit .sh{color:var(--ink)}
+.life .mi{padding:18px 0 22px}
+.life .mi+.mi{border-top:1px solid var(--line2)}
+.life .mi b{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+.life .mi b em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border:1px solid #2c2c31;border-radius:4px;padding:3px 7px 2px}
+.life .mi b em.new{color:var(--ink);border-color:color-mix(in srgb,var(--violet) 60%,transparent)}
+.life .mi span{display:block;font-size:18px;line-height:1.42;color:var(--grey)}
+.life .mi.cur b::before{content:"";width:9px;height:9px;background:var(--blue)}
+.life .mi.cur span{color:var(--body)}
+.life .mbase{margin-top:36px;font-size:21px;color:var(--grey)}
+.life .mbase b{font-weight:400;color:var(--body)}
+@media print{.life .loop .rail i,.life .stg.lit>i::after{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- LAYOUT 1 · TITLE -->
+<section class="slide cover">
+  <div class="top"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"><div class="for"><span class="mono">Prepared for</span><b>PlanetScale</b></div></div>
+  <div class="rep"><img src="ross-mcdonald-scan.png" alt="Ross McDonald"><div class="role"><i></i>Your Depot contact</div><div class="name">Ross McDonald</div></div>
+  <div class="accent"></div>
+  <h1>Depot CI<span class="grey">for teams on Depot runners.</span></h1>
+  <div class="foot"><span class="mono">[Month 2026]</span><span class="mono">depot.dev</span></div>
+</section>
+
+<!-- LAYOUT 2 · CONTENT: why move, with scan-line objects -->
+<section class="slide content why">
+  <div class="top"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"><span class="mono">Depot CI</span></div>
+  <h2>Why move to Depot CI?</h2>
+  <div class="cols">
+    <div class="col"><canvas data-icon="bolt"></canvas><h3>Faster CI</h3>
+      <div class="lead-wrap"><p class="lead">Jobs go from commit to running in 2–3 seconds</p></div><div class="more">
+      <p>Runs on Depot Metal, where each vCPU is backed by one physical CPU core</p>
+      <p>Depot Cache is built in, with no configuration</p></div></div>
+    <div class="col"><canvas data-icon="move"></canvas><h3>Switch with<br>one line</h3>
+      <div class="lead-wrap"><p class="lead">One command moves your workflows over, unchanged</p><code class="cmd"><i>$</i> depot ci migrate</code></div><div class="more">
+      <p>Your GitHub Actions workflows keep running in parallel until you’re ready to switch</p>
+      <p>Compare the two side by side, free during the 7-day trial</p></div></div>
+    <div class="col"><canvas data-icon="shield"></canvas><h3>Ship through GitHub outages</h3>
+      <div class="lead-wrap"><p class="lead">Jobs run entirely on Depot compute</p></div><div class="more">
+      <p>Depot CI kept running through the August 6 GitHub Actions outage</p>
+      <p>Bring your own compute: run Depot CI in your own cloud, <span class="soon">coming Q1 2027</span></p></div></div>
+    <div class="col"><canvas data-icon="term"></canvas><h3>Find and fix failures faster</h3>
+      <div class="lead-wrap"><p class="lead">SSH into the sandbox running your job</p></div><div class="more">
+      <p>Run a workflow against your local changes before you push</p>
+      <p>A CLI your coding agents can use to run, diagnose and retry jobs</p></div></div>
+    <div class="col"><canvas data-icon="watch"></canvas><h3>Pay for what you use</h3>
+      <div class="lead-wrap"><p class="lead">Billed by the second, with no one-minute minimum</p></div><div class="more">
+      <p>No per-user seat fees</p>
+      <p>Volume discounts available</p></div></div>
+  </div>
+  <div class="foot"><span class="mono">02</span><span class="mono">depot.dev/ci</span></div>
+</section>
+
+<!-- LAYOUT 3 · CONTENT: everything Depot does, as the product lifecycle from the landing page Products menu (Website/v2.html .loop) -->
+<section class="slide content life">
+  <div class="top"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot" style="height:26px"><span class="mono">Platform</span></div>
+  <h2>Everything Depot does</h2>
+  <div class="loop">
+    <span class="rail" aria-hidden="true"><i></i></span>
+    <div class="stg"><i></i><p class="mono sh">Write</p>
+      <div class="mi"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></div>
+      <div class="mi"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></div></div>
+    <div class="stg"><i></i><p class="mono sh">Store</p>
+      <div class="mi"><b>Depot Code <em>Beta</em></b><span>Git hosting built for throughput.</span></div></div>
+    <div class="stg"><i></i><p class="mono sh">Review</p>
+      <div class="mi"><b>Review Agents <em class="new">New</em></b><span>Every change read before a person has to.</span></div></div>
+    <div class="stg lit"><i></i><p class="mono sh">Test</p>
+      <div class="mi cur"><b>Depot CI</b><span>Programmable CI engine. Same workflow syntax, faster everything else.</span></div>
+      <div class="mi"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></div>
+      <div class="mi"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></div></div>
+    <div class="stg"><i></i><p class="mono sh">Build</p>
+      <div class="mi"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></div></div>
+    <div class="stg"><i></i><p class="mono sh">Publish</p>
+      <div class="mi"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></div>
+      <div class="mi"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></div></div>
+    <span class="back mono">↺ &nbsp;Use one stage, or run the whole loop</span>
+  </div>
+  <p class="mbase"><b>Every stage runs on Switchyard,</b> one compute layer for agents and engineers.</p>
+  <div class="foot"><span class="mono">03</span><span class="mono">depot.dev/docs</span></div>
+</section>
+
+<script>
+/* Scan-line objects: the landing page renderer (Website/v2.html, Controls panels) applied to icon shapes.
+   4px pitch; the face as 1px violet lines, lit edges as 2px lilac dashes, a dim side face swept below,
+   skewed (1,0,-.32,.78) never rotated; a faint grid of scan lines and a soft glow behind. Still frame. */
+const SHAPES={
+  bolt:{p:'M15 1 L3 14 H10.5 L8 23 L21 9.5 H13.5 Z'},
+  // a workflow file where only one line changes: that line is lit in brand blue, like a diff
+  move:{p:'M4 1 H15.5 L20.5 6 V23 H4 Z', x:'M15.5 1 V6 H20.5 M7.5 9.5 H12.5 M7.5 18.5 H14.5 M7.5 21 H11', hi:'M2.5 12.6 H22 V15.6 H2.5 Z'},
+  shield:{p:'M12 1.5 L21 5 V11.5 C21 17 17 20.8 12 22.5 C7 20.8 3 17 3 11.5 V5 Z', x:'M7.6 12 L10.8 15.2 L16.6 8.8'},
+  term:{p:'M1 3.5 H23 V20.5 H1 Z', x:'M5 8.5 L9 12 L5 15.5 M11.5 16 H18'},
+  watch:{p:'M9 0.5 H15 V3 H13.2 V4.6 A9 9 0 1 1 10.8 4.6 V3 H9 Z', x:'M12 13.6 L16.4 8.6 M12 6.4 V7.8 M19.2 13.6 H17.8 M12 20.8 V19.4 M4.8 13.6 H6.2'}
+};
+const DPR=2, PITCH=4, SAMPLE=2, EXTRUDE=18, EDGE=6, V=[160,51,255];
+function build(s,w,h){
+  const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true}); x.lineJoin='round'; x.lineCap='round'; x.strokeStyle=x.fillStyle='#fff';
+  const sc=h*.84/24;
+  const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.5+dx,h*.42+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+  const cells=new Uint8Array(cols*rows);
+  const read=level=>{const d=x.getImageData(0,0,w,h).data;
+    for(let r=0;r<rows;r++){const y=Math.min(h-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(w-1,q*SAMPLE);if(d[(y*w+px)*4+3]>110)cells[r*cols+q]=level}}
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h)};
+  // each layer is a full object; a layer in front clears whatever it covers in the layers behind
+  for(const L of (s.layers||[s])){
+    const path=new Path2D(L.p), ex=L.x?new Path2D(L.x):null;
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);x.fill(path)}
+    const d0=x.getImageData(0,0,w,h).data;
+    for(let r=0;r<rows;r++){const y=Math.min(h-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(w-1,q*SAMPLE);if(d0[(y*w+px)*4+3]>110)cells[r*cols+q]=0}}
+    read(1);
+    place(0,0);x.fill(path);read(2);
+    if(L.hi){place(0,0);x.fill(new Path2D(L.hi));read(4)}
+    place(0,0);x.lineWidth=EDGE/sc;x.stroke(path);if(ex){x.lineWidth=EDGE*1.1/sc;x.stroke(ex)}read(3);
+  }
+  const lines=[];
+  for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+    for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level)runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);start=q;level=nx}
+    lines.push(runs)}
+  return lines;
+}
+function draw(cv){
+  const s=SHAPES[cv.dataset.icon], w=cv.clientWidth, h=cv.clientHeight;
+  cv.width=w*DPR; cv.height=h*DPR; const ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
+  const T=V.join(','), cx=w*.5, cy=h*.46, reach=Math.min(w,h)*.62;
+  let g=ctx.createRadialGradient(cx,cy,0,cx,cy,reach);g.addColorStop(0,'rgba('+T+',.08)');g.addColorStop(.45,'rgba('+T+',.03)');g.addColorStop(1,'rgba('+T+',0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  const grid=document.createElement('canvas');grid.width=w;grid.height=h;const gx=grid.getContext('2d');
+  gx.fillStyle='rgba('+T+',.1)';for(let y=2;y<h;y+=PITCH)gx.fillRect(0,y,w,1);
+  gx.globalCompositeOperation='destination-in';const fade=gx.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.55);fade.addColorStop(0,'#000');fade.addColorStop(.6,'rgba(0,0,0,.6)');fade.addColorStop(1,'rgba(0,0,0,0)');gx.fillStyle=fade;gx.fillRect(0,0,w,h);
+  ctx.drawImage(grid,0,0,w,h);
+  const [R,G,B]=V;
+  build(s,w,h).forEach((runs,r)=>{const y=r*PITCH+2;
+    for(const [rx,rw,level] of runs){
+      ctx.fillStyle=level===4?'rgba(0,170,255,.95)':level===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+',.95)':level===2?'rgba('+R+','+G+','+B+',.62)':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.55)';
+      const hh=level>=3?2:1; ctx.fillRect(rx,y-(hh-1)/2,rw,hh)}});
+}
+document.fonts.ready.then(()=>document.querySelectorAll('canvas[data-icon]').forEach(draw));
+</script>
+<!-- screen only: scale each 1920×1080 slide down to fit the window; print and PDF stay full size -->
+<style>@media screen{html,body{overflow-x:hidden}.slide{transform:scale(var(--s,1));transform-origin:0 0;margin-bottom:calc(1080px * (var(--s,1) - 1))}}</style>
+<script>(()=>{const fit=()=>document.documentElement.style.setProperty('--s',Math.min(1,document.documentElement.clientWidth/1920));fit();addEventListener('resize',fit)})();</script>
+</body>
+</html>
