@@ -215,8 +215,8 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
    skewed (1,0,-.32,.78) never rotated; a faint grid of scan lines and a soft glow behind. Still frame. */
 const SHAPES={
   bolt:{p:'M15 1 L3 14 H10.5 L8 23 L21 9.5 H13.5 Z'},
-  // a workflow file where only one line changes: that line is lit in brand blue, like a diff
-  move:{p:'M4 1 H15.5 L20.5 6 V23 H4 Z', x:'M15.5 1 V6 H20.5 M7.5 9 H12.5 M7.5 18 H15 M7.5 20.8 H11.5', hi:'M5.6 14.2 H7.8 M6.7 13.1 V15.3 M9.6 14.2 H17.6'},
+  // one line of a workflow file lifted out in front of it: the only line that changes when you switch
+  move:{layers:[{p:'M3 3 H17 L21 7 V21 H3 Z',x:'M6 8 H12 M6 11 H14 M6 17 H11'},{p:'M1 12.4 H23 V15.8 H1 Z',x:'M3.4 14.1 H9 M11 14.1 H20.5'}]},
   shield:{p:'M12 1.5 L21 5 V11.5 C21 17 17 20.8 12 22.5 C7 20.8 3 17 3 11.5 V5 Z', x:'M7.6 12 L10.8 15.2 L16.6 8.8'},
   term:{p:'M1 3.5 H23 V20.5 H1 Z', x:'M5 8.5 L9 12 L5 15.5 M11.5 16 H18'},
   watch:{p:'M9 0.5 H15 V3 H13.2 V4.6 A9 9 0 1 1 10.8 4.6 V3 H9 Z', x:'M12 13.6 L16.4 8.6 M12 6.4 V7.8 M19.2 13.6 H17.8 M12 20.8 V19.4 M4.8 13.6 H6.2'}
