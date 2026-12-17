@@ -114,7 +114,7 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
 
 /* lifecycle slide: the landing page Products menu (v2.html .loop), scaled up for 1920×1080 */
 .life h2{margin-top:44px}
-.life .loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:48px;padding-bottom:48px}
+.life .loop{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:48px;padding-bottom:48px}
 .life .loop::before{content:"";position:absolute;inset:0;border:1px dashed #2c2c31;border-top:0;border-radius:0 0 18px 18px}
 .life .loop .rail{position:absolute;left:0;right:0;top:0;height:2px;background:#2c2c31}
 .life .loop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
@@ -190,16 +190,15 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
     <div class="stg"><i></i><p class="mono sh">Write</p>
       <div class="mi"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></div>
       <div class="mi"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></div></div>
-    <div class="stg"><i></i><p class="mono sh">Store</p>
-      <div class="mi"><b>Depot Code <em>Beta</em></b><span>Git hosting built for throughput.</span></div></div>
+    <div class="stg"><i></i><p class="mono sh">Commit</p>
+      <div class="mi"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></div></div>
     <div class="stg"><i></i><p class="mono sh">Review</p>
-      <div class="mi"><b>Review Agents <em class="new">New</em></b><span>Every change read before a person has to.</span></div></div>
-    <div class="stg lit"><i></i><p class="mono sh">Test</p>
-      <div class="mi cur"><b>Depot CI</b><span>Programmable CI engine. Same workflow syntax, faster everything else.</span></div>
-      <div class="mi"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></div>
-      <div class="mi"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></div></div>
-    <div class="stg"><i></i><p class="mono sh">Build</p>
-      <div class="mi"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></div></div>
+      <div class="mi"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></div></div>
+    <div class="stg lit"><i></i><p class="mono sh">CI</p>
+      <div class="mi cur"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></div>
+      <div class="mi"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></div>
+      <div class="mi"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></div>
+      <div class="mi"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></div></div>
     <div class="stg"><i></i><p class="mono sh">Publish</p>
       <div class="mi"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></div>
       <div class="mi"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></div></div>
