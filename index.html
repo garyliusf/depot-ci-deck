@@ -214,7 +214,7 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
 const SHAPES={
   bolt:{p:'M15 1 L3 14 H10.5 L8 23 L21 9.5 H13.5 Z'},
   // a workflow file where only one line changes: that line is lit in brand blue, like a diff
-  move:{p:'M4 1 H15.5 L20.5 6 V23 H4 Z', x:'M15.5 1 V6 H20.5 M7.5 9.5 H12.5 M7.5 18.5 H14.5 M7.5 21 H11', hi:'M2.5 12.6 H22 V15.6 H2.5 Z'},
+  move:{p:'M4 1 H15.5 L20.5 6 V23 H4 Z', x:'M15.5 1 V6 H20.5 M7.5 9 H12.5 M7.5 18 H15 M7.5 20.8 H11.5', hi:'M5.6 14.2 H7.8 M6.7 13.1 V15.3 M9.6 14.2 H17.6'},
   shield:{p:'M12 1.5 L21 5 V11.5 C21 17 17 20.8 12 22.5 C7 20.8 3 17 3 11.5 V5 Z', x:'M7.6 12 L10.8 15.2 L16.6 8.8'},
   term:{p:'M1 3.5 H23 V20.5 H1 Z', x:'M5 8.5 L9 12 L5 15.5 M11.5 16 H18'},
   watch:{p:'M9 0.5 H15 V3 H13.2 V4.6 A9 9 0 1 1 10.8 4.6 V3 H9 Z', x:'M12 13.6 L16.4 8.6 M12 6.4 V7.8 M19.2 13.6 H17.8 M12 20.8 V19.4 M4.8 13.6 H6.2'}
@@ -237,8 +237,9 @@ function build(s,w,h){
     for(let r=0;r<rows;r++){const y=Math.min(h-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(w-1,q*SAMPLE);if(d0[(y*w+px)*4+3]>110)cells[r*cols+q]=0}}
     read(1);
     place(0,0);x.fill(path);read(2);
-    if(L.hi){place(0,0);x.fill(new Path2D(L.hi));read(4)}
     place(0,0);x.lineWidth=EDGE/sc;x.stroke(path);if(ex){x.lineWidth=EDGE*1.1/sc;x.stroke(ex)}read(3);
+    // the one changed line, like a diff: a + and the new line, stroked in brand blue over the face
+    if(L.hi){place(0,0);x.lineWidth=EDGE*1.3/sc;x.stroke(new Path2D(L.hi));read(4)}
   }
   const lines=[];
   for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
