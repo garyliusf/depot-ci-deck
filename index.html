@@ -137,6 +137,8 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
 .life .mbase{margin-top:36px;font-size:21px;color:var(--grey)}
 .life .mbase b{font-weight:400;color:var(--body)}
 @media print{.life .loop .rail i,.life .stg.lit>i::after{animation:none}}
+/* screen only: a faint line where one slide ends and the next begins; print and PDF stay clean */
+@media screen{.slide+.slide{box-shadow:inset 0 1px 0 #26262b}}
 </style>
 </head>
 <body>
