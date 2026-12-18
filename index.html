@@ -94,7 +94,7 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
 /* value props: icon, heading, one lead proof in full white, then quieter supporting detail.
    Subgrid rows keep every heading, lead and divider on the same line across the five columns. */
 .why h2{margin-top:44px}
-.why .cols{margin-top:24px;column-gap:44px;grid-template-rows:auto auto auto 1fr}
+.why .cols{margin-top:72px;column-gap:44px;grid-template-rows:auto auto auto 1fr}
 .why .col{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
 .why .col canvas{height:200px;margin:0 0 14px}
 .why .col h3{text-wrap:balance;font-size:35px;line-height:1.06;letter-spacing:-.025em;min-height:0}
@@ -112,6 +112,20 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
 .why .col .more p::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--blue)}
 .why .soon{white-space:nowrap}
 .nw{white-space:nowrap}
+/* slide 4 · testimonials: the landing page quote style, three across */
+.voices .vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:72px;margin-top:96px}
+.voices .vq{margin:0;display:grid;grid-template-rows:1fr auto;border-top:1px solid var(--line2);padding-top:48px;height:480px}
+.voices .vq::before{content:"";position:absolute}
+.voices blockquote{margin:0;font-size:46px;line-height:1.1;letter-spacing:-.03em;color:var(--grey);text-wrap:pretty}
+.voices blockquote em{font-style:normal;color:var(--ink)}
+.voices blockquote::before{content:"\201C";margin-left:-.4em}
+.voices blockquote::after{content:"\201D"}
+.voices figcaption{display:grid;grid-template-columns:56px 1fr auto;grid-template-rows:auto auto;column-gap:18px;align-items:center}
+.voices figcaption img{grid-row:1/3;width:56px;height:56px;border-radius:4px;object-fit:cover}
+.voices figcaption b{font-weight:400;font-size:22px;letter-spacing:-.01em;color:var(--ink);align-self:end}
+.voices figcaption span{grid-column:2;font-size:17px;color:var(--grey);align-self:start}
+.voices figcaption svg{grid-column:3;grid-row:1/3;width:20px;height:20px;color:var(--grey)}
+
 .why .cols{grid-template-columns:repeat(4,1fr);column-gap:72px}
 
 /* lifecycle slide: the landing page Products menu (v2.html .loop), scaled up for 1920×1080 */
@@ -207,6 +221,18 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
   <p class="mbase"><b>Every stage runs on Switchyard,</b> one compute layer for agents and engineers.</p>
   <div class="foot"><span class="mono">03</span><span class="mono">depot.dev/docs</span></div>
 </section>
+<!-- LAYOUT 4 · CONTENT: testimonials from the landing page (Website/v2.html #voices), laid out side by side instead of the slider -->
+<section class="slide content voices">
+  <div class="top"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot" style="height:26px"><span class="mono">Customers</span></div>
+  <h2>What real users say about Depot</h2>
+  <div class="vrow">
+    <figure class="vq"><blockquote>Multi-platform builds that took 30m+ uncached on GitHub run in <em>3m&nbsp;on Depot with no cache.</em> Amazing.</blockquote><figcaption><img src="twitter/NickZelei.webp" alt=""><b>Nick</b><span>@NickZelei</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></figcaption></figure>
+    <figure class="vq"><blockquote>Since migrating from the default GitHub runner, our Docker image build times have literally been <em>cut&nbsp;in&nbsp;half.</em></blockquote><figcaption><img src="twitter/dwlz.webp" alt=""><b>Dan Loewenherz</b><span>@dwlz</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></figcaption></figure>
+    <figure class="vq"><blockquote>We have seen Depot reduce one of our own build times by more than 10x, <em>from 8&nbsp;minutes to 20&nbsp;seconds.</em></blockquote><figcaption><img src="twitter/turckalicious.webp" alt=""><b>Mike Turck</b><span>@turckalicious</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></figcaption></figure>
+  </div>
+  <div class="foot"><span class="mono">04</span><span class="mono">depot.dev/customers</span></div>
+</section>
+
 
 <script>
 /* Scan-line objects: the landing page renderer (Website/v2.html, Controls panels) applied to icon shapes.
