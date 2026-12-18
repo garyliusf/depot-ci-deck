@@ -111,6 +111,7 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
 .why .col .more p{position:relative;padding-left:20px}
 .why .col .more p::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--blue)}
 .why .soon{white-space:nowrap}
+.nw{white-space:nowrap}
 .why .cols{grid-template-columns:repeat(4,1fr);column-gap:72px}
 
 /* lifecycle slide: the landing page Products menu (v2.html .loop), scaled up for 1920×1080 */
@@ -159,10 +160,10 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
   <h2>Why move to Depot CI?</h2>
   <div class="cols">
     <div class="col"><canvas data-icon="bolt"></canvas><h3>Faster CI</h3>
-      <div class="lead-wrap"><p class="lead">Jobs go from commit to running <span class="soon">in 2–3 seconds</span></p></div><div class="more">
+      <div class="lead-wrap"><p class="lead">Jobs go from commit to running <span class="nw">in 2–3 seconds</span></p></div><div class="more">
       <p>Runs on Depot Metal, where each vCPU is backed by one physical CPU core</p>
       <p>Depot Cache is built in, with no configuration</p></div></div>
-    <div class="col"><canvas data-icon="move"></canvas><h3>Cut the cord from GitHub</h3>
+    <div class="col"><canvas data-icon="cord"></canvas><h3>Cut the cord from GitHub</h3>
       <div class="lead-wrap"><p class="lead">One command moves your workflows over, unchanged</p><code class="cmd"><i>$</i> depot ci migrate</code></div><div class="more">
       <p>Jobs run entirely on Depot compute, so a GitHub Actions outage doesn’t stop your builds</p>
       <p>Your GitHub Actions workflows keep running in parallel until you’re ready to switch</p></div></div>
@@ -212,6 +213,8 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
    4px pitch; the face as 1px violet lines, lit edges as 2px lilac dashes, a dim side face swept below,
    skewed (1,0,-.32,.78) never rotated; a faint grid of scan lines and a soft glow behind. Still frame. */
 const SHAPES={
+  // your compute standing on its own, the cable to it cut: cut the cord from GitHub
+  cord:{layers:[{p:'M13.5 10.4 H17 V13.6 H13.5 Z M19.6 10.4 H24 V13.6 H19.6 Z'},{p:'M1 1.5 H13.5 V22.5 H1 Z',x:'M4 6.8 H10.5 M4 12 H10.5 M4 17.2 H10.5'}]},
   bolt:{p:'M15 1 L3 14 H10.5 L8 23 L21 9.5 H13.5 Z'},
   // one line of a workflow file lifted out in front of it: the only line that changes when you switch
   move:{layers:[{p:'M3 3 H17 L21 7 V21 H3 Z',x:'M6 8 H12 M6 11 H14 M6 17 H11'},{p:'M1 12.4 H23 V15.8 H1 Z',x:'M3.4 14.1 H9 M11 14.1 H20.5'}]},
