@@ -111,6 +111,7 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
 .why .col .more p{position:relative;padding-left:20px}
 .why .col .more p::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--blue)}
 .why .soon{white-space:nowrap}
+.why .cols{grid-template-columns:repeat(4,1fr);column-gap:72px}
 
 /* lifecycle slide: the landing page Products menu (v2.html .loop), scaled up for 1920×1080 */
 .life h2{margin-top:44px}
@@ -158,25 +159,23 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
   <h2>Why move to Depot CI?</h2>
   <div class="cols">
     <div class="col"><canvas data-icon="bolt"></canvas><h3>Faster CI</h3>
-      <div class="lead-wrap"><p class="lead">Jobs go from commit to running in 2–3 seconds</p></div><div class="more">
+      <div class="lead-wrap"><p class="lead">Jobs go from commit to running <span class="soon">in 2–3 seconds</span></p></div><div class="more">
       <p>Runs on Depot Metal, where each vCPU is backed by one physical CPU core</p>
       <p>Depot Cache is built in, with no configuration</p></div></div>
-    <div class="col"><canvas data-icon="move"></canvas><h3>Switch with<br>one line</h3>
+    <div class="col"><canvas data-icon="move"></canvas><h3>Cut the cord from GitHub</h3>
       <div class="lead-wrap"><p class="lead">One command moves your workflows over, unchanged</p><code class="cmd"><i>$</i> depot ci migrate</code></div><div class="more">
-      <p>Your GitHub Actions workflows keep running in parallel until you’re ready to switch</p>
-      <p>Compare the two side by side, free during the 7-day trial</p></div></div>
-    <div class="col"><canvas data-icon="shield"></canvas><h3>Ship through GitHub Actions outages</h3>
-      <div class="lead-wrap"><p class="lead">Jobs run entirely on Depot compute</p></div><div class="more">
-      <p>Depot CI kept running through the August 6 GitHub Actions outage</p>
-      <p>Bring your own compute: run Depot CI in your own cloud, <span class="soon">coming Q1 2027</span></p></div></div>
-    <div class="col"><canvas data-icon="term"></canvas><h3>Find and fix failures faster</h3>
-      <div class="lead-wrap"><p class="lead">SSH into the sandbox running your job</p></div><div class="more">
-      <p>Run a workflow against your local changes before you push</p>
-      <p>A CLI your coding agents can use to run, diagnose and retry jobs</p></div></div>
-    <div class="col"><canvas data-icon="watch"></canvas><h3>Pay for what you use</h3>
-      <div class="lead-wrap"><p class="lead">Billed by the second, with no one-minute minimum</p></div><div class="more">
+      <p>Jobs run entirely on Depot compute, so a GitHub Actions outage doesn’t stop your builds</p>
+      <p>Your GitHub Actions workflows keep running in parallel until you’re ready to switch</p></div></div>
+    <div class="col"><canvas data-icon="watch"></canvas><h3>Billable by the second</h3>
+      <div class="lead-wrap"><p class="lead">Pay only for what runs</p></div><div class="more">
+      <p>No one-minute minimum</p>
       <p>No per-user seat fees</p>
       <p>Volume discounts available</p></div></div>
+    <div class="col"><canvas data-icon="term"></canvas><h3>More than just CI</h3>
+      <div class="lead-wrap"><p class="lead">A fully programmable and secure compute platform</p></div><div class="more">
+      <p>SSH into the sandbox running your job</p>
+      <p>Run a workflow against your local changes before you push</p>
+      <p>A CLI your coding agents can use to run, diagnose and retry jobs</p></div></div>
   </div>
   <div class="foot"><span class="mono">02</span><span class="mono">depot.dev/ci</span></div>
 </section>
