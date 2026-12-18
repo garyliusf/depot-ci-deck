@@ -187,12 +187,13 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
   <div class="cols">
     <div class="col"><canvas data-icon="bolt"></canvas><h3>Faster CI</h3>
       <div class="lead-wrap"><p class="lead">Jobs go from commit to running <span class="nw">in 2–3 seconds</span></p></div><div class="more">
-      <p>Runs on Depot Metal, where each vCPU is backed by one physical CPU core</p>
+      <p>Runs on Depot Metal, where each vCPU is backed by one physical CPU core and NVMe storage</p>
       <p>Depot Cache is built in, with no configuration</p></div></div>
     <div class="col"><canvas data-icon="cord"></canvas><h3>Cut the cord from GitHub</h3>
-      <div class="lead-wrap"><p class="lead">One command moves your workflows over, unchanged</p><code class="cmd"><i>$</i> depot ci migrate</code></div><div class="more">
+      <div class="lead-wrap"><p class="lead">One command moves your workflows over, unchanged</p></div><div class="more">
       <p>Jobs run entirely on Depot compute, so a GitHub Actions outage doesn’t stop your builds</p>
-      <p>Your GitHub Actions workflows keep running in parallel until you’re ready to switch</p></div></div>
+      <p>Your GitHub Actions workflows keep running in parallel until you’re ready to switch</p>
+      <p>Bring your repos too with Depot Code, Git&#8209;backed source control built for agents <span class="soon">(beta)</span></p></div></div>
     <div class="col"><canvas data-icon="watch"></canvas><h3>Billable by the second</h3>
       <div class="lead-wrap"><p class="lead">Pay only for what runs</p></div><div class="more">
       <p>No one-minute minimum</p>
@@ -202,7 +203,7 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);white-space:nowrap
       <div class="lead-wrap"><p class="lead">A fully programmable and secure compute platform</p></div><div class="more">
       <p>SSH into the sandbox running your job</p>
       <p>Run a workflow against your local changes before you push</p>
-      <p>A CLI your coding agents can use to run, diagnose and retry jobs</p></div></div>
+      <p>A CLI, API and MCP server for agents to run, diagnose and retry jobs</p></div></div>
   </div>
   <div class="foot"><span class="mono">02</span><span class="mono">depot.dev/ci</span></div>
 </section>
